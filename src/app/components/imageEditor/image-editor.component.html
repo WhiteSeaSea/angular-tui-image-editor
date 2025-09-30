@@ -1,19 +1,27 @@
-<!-- <mat-toolbar color="primary">
+<mat-toolbar color="primary">
   <span>AI Image Editor</span>
   <span class="spacer"></span>
+  <input 
+    type="text" 
+    class="form-control" 
+    [(ngModel)]="prompt" 
+    placeholder="输入图片描述，例如：'一只坐在月亮上的兔子'"
+    name="prompt"
+  >
   <button mat-raised-button color="accent" (click)="fetchImageFromAI()">
-    <mat-icon>auto_awesome</mat-icon>
-    <span>Get AI Image</span>
+    <mat-icon></mat-icon>
+    <span *ngIf="!isGenerating">Get AI Image</span>
+    <span *ngIf="isGenerating">生成中...</span>
   </button>
   <button mat-raised-button color="warn" (click)="resetEditor()">
-    <mat-icon>refresh</mat-icon>
+    <mat-icon></mat-icon>
     <span>Reset</span>
   </button>
-  <button mat-raised-button color="primary" (click)="saveImage()">
-    <mat-icon>download</mat-icon>
+  <!-- <button mat-raised-button color="primary" (click)="saveImage()">
+    <mat-icon></mat-icon>
     <span>Save</span>
-  </button>
-</mat-toolbar> -->
+  </button> -->
+</mat-toolbar>
 
 <div class="editor-container">
   <div #editorContainer class="tui-image-editor"></div>

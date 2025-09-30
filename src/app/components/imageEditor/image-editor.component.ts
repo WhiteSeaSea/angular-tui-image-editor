@@ -5,6 +5,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatToolbarModule } from '@angular/material/toolbar';
 import ImageEditor from 'tui-image-editor';
 import 'tui-image-editor/dist/tui-image-editor.css';
+import { AIImageService, AIModel } from '../../../api/ai-image.service';
 
 @Component({
   selector: 'app-image-editor',
@@ -18,6 +19,15 @@ export class ImageEditorComponent implements OnInit, OnDestroy {
   private imageEditor: ImageEditor | null = null;
   // 预留AI图像URL变量，后续可从API获取
   private aiImageUrl: string = 'https://picsum.photos/800/600'; // 临时示例图片
+  prompt: string = '';
+  model: AIModel | undefined;
+  isGenerating: boolean = false;
+
+  constructor(
+    private aiImageService: AIImageService,
+  ) { 
+    this.initializeApiKey();
+  }
 
   ngOnInit(): void {
     // 初始化编辑器配置
@@ -48,12 +58,49 @@ export class ImageEditorComponent implements OnInit, OnDestroy {
     }, 0);
   }
 
+
+  initializeApiKey() {
+    // init api key from backend and save in session store   
+  }
+
+
   // 从AI获取新图像（预留方法）
   fetchImageFromAI(): void {
     // 这里将来会调用AI API获取图像
     // 示例：模拟从AI获取新图像
-    const newImageUrl = `https://picsum.photos/800/600?random=${Math.random()}`;
-    this.imageEditor?.loadImageFromURL(newImageUrl, 'AI Generated Image');
+    this.isGenerating = true;
+
+    // const newImageUrl = `https://picsum.photos/800/600?random=${Math.random()}`;
+    // this.imageEditor?.loadImageFromURL(newImageUrl, 'AI Generated Image').finally(()=> {
+    //   this.isGenerating = false;
+    // });
+    if (!this.model) {
+      return
+    }
+
+    this.aiImageService.setApiByModel(this.model);
+
+    this.aiImageService.generateImage({
+      prompt: this.prompt,
+      model: this.model,
+    }).subscribe({
+      next: (response) => {
+        this.isGenerating = false;
+        // 将blob转换为图片URL
+        // const imageUrl = URL.createObjectURL(response);
+        
+        // 在编辑器中加载生成的图片
+        if (this.imageEditor) {
+          this.imageEditor.loadImageFromURL(response.imageUrl, 'AI Generated Image');
+        }
+        // this.toastService.success('图片生成成功');
+      },
+      error: (err) => {
+        this.isGenerating = false;
+        console.error('图片生成失败', err);
+        // this.toastService.error('图片生成失败，请重试');
+      }
+    });
   }
 
   // 保存编辑后的图像
