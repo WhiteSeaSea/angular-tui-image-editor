@@ -1,95 +1,84 @@
-// image-editor.component.ts
-import { Component, OnInit, OnDestroy, ViewChild, ElementRef, AfterViewInit } from '@angular/core';
-import ImageEditor from 'tui-image-editor';
-import { Subject } from 'rxjs';
-import { takeUntil } from 'rxjs/operators';
+import { Component, OnInit, ViewChild, ElementRef, OnDestroy } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
+import { MatToolbarModule } from '@angular/material/toolbar';
+import ImageEditor from 'tui-image-editor';
+import 'tui-image-editor/dist/tui-image-editor.css';
 
 @Component({
   selector: 'app-image-editor',
+  standalone: true,
+  imports: [CommonModule, MatToolbarModule, MatButtonModule, MatIconModule],
   templateUrl: './image-editor.component.html',
-  styleUrls: ['./image-editor.component.scss'],
-  imports: [MatIconModule]
+  styleUrls: ['./image-editor.component.scss']
 })
-export class ImageEditorComponent implements OnInit, AfterViewInit, OnDestroy {
+export class ImageEditorComponent implements OnInit, OnDestroy {
   @ViewChild('editorContainer') editorContainer!: ElementRef;
-  
-  private imageEditor!: ImageEditor;
-  private destroy$ = new Subject<void>();
-  
-  // Editor configuration
-  editorConfig = {
-    includeUI: {
-      loadImage: {
-        path: '/img/rabbit.png',
-        name: 'SampleImage'
+  private imageEditor: ImageEditor | null = null;
+  // 预留AI图像URL变量，后续可从API获取
+  private aiImageUrl: string = 'https://picsum.photos/800/600'; // 临时示例图片
+
+  ngOnInit(): void {
+    // 初始化编辑器配置
+    const options = {
+      includeUI: {
+        loadImage: {
+          path: this.aiImageUrl,
+          name: 'Initial Image'
+        },
+        theme: {
+          'menu.backgroundColor': '#ffffff',
+          'common.backgroundColor': '#f5f5f5',
+          'common.borderColor': '#e0e0e0'
+        },
+        menuBarPosition: 'top'
       },
-      theme: {
-        'menu.backgroundColor': '#f8f9fa',
-        'common.backgroundColor': '#ffffff'
-      },
-      menu: ['crop', 'flip', 'rotate', 'draw', 'shape', 'text', 'filter'],
-      initMenu: 'filter',
-      uiSize: {
-        width: '100%',
-        height: '700px'
-      },
-      menuBarPosition: 'bottom'
-    },
-    cssMaxWidth: 700,
-    cssMaxHeight: 500,
-    selectionStyle: {
-      cornerSize: 20,
-      rotatingPointOffset: 70
-    }
-  };
-
-  constructor() { }
-
-  ngOnInit(): void {}
-
-  ngAfterViewInit(): void {
-    this.initializeEditor();
-  }
-
-  private initializeEditor(): void {
-    this.imageEditor = new ImageEditor(this.editorContainer.nativeElement, {
-      ...this.editorConfig
-    });
-  }
-
-  // Public methods to control the editor
-  public loadImage(file: File): void {
-    const reader = new FileReader();
-    reader.onload = (event) => {
-      if (event.target?.result) {
-        this.imageEditor.loadImageFromURL(event.target.result as string, 'Loaded Image');
-      }
+      cssMaxWidth: 1200,
+      cssMaxHeight: 800,
+      usageStatistics: false
     };
-    reader.readAsDataURL(file);
+
+    // 初始化图像编辑器
+    setTimeout(() => {
+      this.imageEditor = new ImageEditor(
+        this.editorContainer.nativeElement,
+        options
+      );
+    }, 0);
   }
 
-  public getImage(): string {
-    return this.imageEditor.toDataURL();
+  // 从AI获取新图像（预留方法）
+  fetchImageFromAI(): void {
+    // 这里将来会调用AI API获取图像
+    // 示例：模拟从AI获取新图像
+    const newImageUrl = `https://picsum.photos/800/600?random=${Math.random()}`;
+    this.imageEditor?.loadImageFromURL(newImageUrl, 'AI Generated Image');
   }
 
-  public undo(): void {
-    this.imageEditor.undo();
+  // 保存编辑后的图像
+  saveImage(): void {
+    if (this.imageEditor) {
+      const dataUrl = this.imageEditor.toDataURL();
+      const link = document.createElement('a');
+      link.download = 'edited-image.png';
+      link.href = dataUrl;
+      link.click();
+    }
   }
 
-  public redo(): void {
-    this.imageEditor.redo();
-  }
-
-  public clear(): void {
-    this.imageEditor.clearObjects();
+  // 重置编辑器
+  resetEditor(): void {
+    if (this.imageEditor) {
+      this.imageEditor.loadImageFromURL(this.aiImageUrl, 'Initial Image');
+    }
   }
 
   ngOnDestroy(): void {
-    this.destroy$.next();
-    this.destroy$.complete();
+    // 清理资源
     if (this.imageEditor) {
       this.imageEditor.destroy();
+      this.imageEditor = null;
     }
   }
 }

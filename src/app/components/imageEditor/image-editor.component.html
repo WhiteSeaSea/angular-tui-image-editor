@@ -1,26 +1,21 @@
-<!-- image-editor.component.html -->
-<div class="image-editor-container">
-  <div class="editor-header">
-    <h2 class="editor-title">Image Editor</h2>
-    <!-- <app-toolbar 
-      [editor]="imageEditor"
-      (loadImage)="loadImage($event)"
-      (undo)="undo()"
-      (redo)="redo()"
-      (clear)="clear()"
-      (reset)="reset()">
-    </app-toolbar> -->
-  </div>
-  
-  <div class="editor-content" fxLayout="row" fxLayout.lt-md="column">
-    <div class="editor-main" fxFlex="75" fxFlex.lt-md="100">
-      <div #editorContainer class="tui-image-editor-container"></div>
-    </div>
-    
-    <!-- <div class="properties-panel" fxFlex="25" fxFlex.lt-md="100">
-      <app-properties-panel 
-        [editor]="imageEditor">
-      </app-properties-panel>
-    </div> -->
-  </div>
+<!-- <mat-toolbar color="primary">
+  <span>AI Image Editor</span>
+  <span class="spacer"></span>
+  <button mat-raised-button color="accent" (click)="fetchImageFromAI()">
+    <mat-icon>auto_awesome</mat-icon>
+    <span>Get AI Image</span>
+  </button>
+  <button mat-raised-button color="warn" (click)="resetEditor()">
+    <mat-icon>refresh</mat-icon>
+    <span>Reset</span>
+  </button>
+  <button mat-raised-button color="primary" (click)="saveImage()">
+    <mat-icon>download</mat-icon>
+    <span>Save</span>
+  </button>
+</mat-toolbar> -->
+
+<div class="editor-container">
+  <div #editorContainer class="tui-image-editor"></div>
 </div>
+    

@@ -1,64 +1,26 @@
-/* image-editor.component.scss */
-.image-editor-container {
-  height: 100vh;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  padding: 20px;
-  
-  .editor-header {
-    background: rgba(255, 255, 255, 0.95);
-    border-radius: 12px 12px 0 0;
-    padding: 20px;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
-    backdrop-filter: blur(10px);
-  }
-
-  .editor-title {
-    color: #2c3e50;
-    margin: 0 0 16px 0;
-    font-weight: 600;
-    font-size: 24px;
-  }
-
-  .editor-content {
-    height: calc(100vh - 160px);
-    gap: 20px;
-    
-    .editor-main {
-      background: white;
-      border-radius: 0 0 0 12px;
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
-      overflow: hidden;
-      
-      .tui-image-editor-container {
-        width: 100%;
-        height: 100%;
-      }
-    }
-
-    .properties-panel {
-      background: white;
-      border-radius: 0 0 12px 0;
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
-      overflow-y: auto;
-    }
-  }
+.editor-container {
+  width: 100%;
+  height: calc(100vh - 64px); /* 减去工具栏高度 */
+  overflow: hidden;
 }
 
-/* Responsive design */
-@media (max-width: 959px) {
-  .image-editor-container {
-    padding: 10px;
-    
-    .editor-content {
-      height: calc(100vh - 140px);
-      
-      .editor-main {
-        border-radius: 0;
-      }
-      
-      .properties-panel {
-        border-radius: 0 0 12px 12px;
-      }
-    }
+.tui-image-editor {
+  width: 100%;
+  height: 100%;
+}
+
+.spacer {
+  flex: 1 1 auto;
+}
+
+/* 响应式调整 */
+@media (max-width: 768px) {
+  mat-toolbar {
+    padding: 0 8px;
+  }
+
+  button span:not(mat-icon) {
+    display: none;
   }
 }
+    

@@ -1,0 +1,20 @@
+/* You can add global styles to this file, and also import other style files */
+/* 导入Angular Material主题基础 */
+// @import "~@angular/material/theming";
+
+/* 定义自定义主题 */
+// $app-primary: mat-palette($mat-indigo);
+// $app-accent: mat-palette($mat-pink, A200, A100, A400);
+// $app-warn: mat-palette($mat-red);
+
+/* 创建主题 */
+// $app-theme: mat-light-theme($app-primary, $app-accent, $app-warn);
+
+/* 应用主题 */
+// @include angular-material-theme($app-theme);
+
+/* 全局样式 */
+body {
+  margin: 0;
+  font-family: Roboto, "Helvetica Neue", sans-serif;
+}
