@@ -1,22 +1,23 @@
-<nav class="toolbar">
-    <div class="toolbar-content">
-      <!-- Categories -->
-      <div *ngFor="let category of categories" class="tool-category">
-        <h4 class="category-title">
-          <mat-icon class="category-icon">{{category.icon}}</mat-icon>
-          {{category.name}}
-        </h4>
-        <div class="tool-buttons">
-          <button
-            *ngFor="let tool of getToolsByCategory(category.id)"
-            mat-raised-button
-            [class.selected]="isToolSelected(tool)"
-            (click)="selectTool(tool)"
-            class="creation-tool-button">
-            <mat-icon>{{tool.icon}}</mat-icon>
-            <span class="tool-label">{{tool.name}}</span>
-          </button>
-        </div>
-      </div>
-    </div>
-  </nav>
+<!-- toolbar.component.html -->
+<div class="toolbar-container" fxLayout="row" fxLayoutAlign="start center" fxLayoutGap="16px">
+  <!-- Action buttons -->
+  <button 
+    *ngFor="let btn of actions"
+    mat-button
+    [color]="btn.color"
+    [mat-raised-button]="btn.variant === 'raised'"
+    [mat-stroked-button]="btn.variant === 'stroked'"
+    [mat-icon-button]="btn.variant === 'icon'"
+    (click)="onAction(btn.action, btn.label === 'Rotate Left' ? -30 : 30)"
+    class="creaition-button"
+    [attr.title]="btn.label">
+    
+    <mat-icon>{{btn.icon}}</mat-icon>
+    <span *ngIf="btn.variant !== 'icon'" class="button-label">{{btn.label}}</span>
+  </button>
+
+  <!-- Filter buttons -->
+  <!-- <mat-button-toggle-group class="filter-group">
+
+  </mat-button-toggle-group> -->
+</div>

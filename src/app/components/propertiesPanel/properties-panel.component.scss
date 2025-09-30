@@ -1,0 +1,109 @@
+
+/* properties-panel.component.scss */
+.properties-panel-container {
+    padding: 20px;
+    height: 100%;
+    overflow-y: auto;
+    
+    .panel-title {
+      color: #2c3e50;
+      margin-bottom: 20px;
+      font-weight: 600;
+      font-size: 18px;
+    }
+  
+    .properties-form {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+  
+    .creaition-panel {
+      border-radius: 12px !important;
+      box-shadow: 0 2px 12px rgba(102, 126, 234, 0.1) !important;
+      border: 1px solid rgba(102, 126, 234, 0.1);
+      
+      .mat-expansion-panel-header {
+        background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+        border-radius: 12px 12px 0 0;
+        
+        .mat-panel-title {
+          align-items: center;
+          gap: 8px;
+          color: #2c3e50;
+          font-weight: 500;
+          
+          mat-icon {
+            color: #667eea;
+          }
+        }
+      }
+    }
+  
+    .tool-buttons {
+      margin-bottom: 16px;
+      
+      .creaition-button {
+        flex: 1;
+        border-radius: 8px;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        border: none;
+        
+        &:hover {
+          transform: translateY(-1px);
+          box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+        }
+      }
+    }
+  
+    .color-section {
+      margin-bottom: 16px;
+      
+      label {
+        display: block;
+        margin-bottom: 8px;
+        color: #2c3e50;
+        font-weight: 500;
+      }
+      
+      .color-picker {
+        display: grid;
+        grid-template-columns: repeat(6, 1fr);
+        gap: 8px;
+        
+        .color-option {
+          width: 24px;
+          height: 24px;
+          border-radius: 50%;
+          cursor: pointer;
+          transition: all 0.2s ease;
+          border: 2px solid transparent;
+          
+          &:hover {
+            transform: scale(1.1);
+          }
+          
+          &.selected {
+            border-color: #2c3e50;
+            transform: scale(1.2);
+          }
+        }
+      }
+    }
+  
+    .full-width {
+      width: 100%;
+    }
+  }
+  
+  /* Responsive design */
+  @media (max-width: 768px) {
+    .properties-panel-container {
+      padding: 16px;
+      
+      .color-picker {
+        grid-template-columns: repeat(4, 1fr) !important;
+      }
+    }
+  }

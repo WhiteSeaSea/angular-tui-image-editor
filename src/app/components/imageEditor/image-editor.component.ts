@@ -1,6 +1,8 @@
-import { Component } from '@angular/core';
-import { Tool } from './../../model/tool.model';
-
+// image-editor.component.ts
+import { Component, OnInit, OnDestroy, ViewChild, ElementRef, AfterViewInit } from '@angular/core';
+import ImageEditor from 'tui-image-editor';
+import { Subject } from 'rxjs';
+import { takeUntil } from 'rxjs/operators';
 import { MatIconModule } from '@angular/material/icon';
 
 @Component({
@@ -9,37 +11,85 @@ import { MatIconModule } from '@angular/material/icon';
   styleUrls: ['./image-editor.component.scss'],
   imports: [MatIconModule]
 })
-export class ImageEditorComponent {
-  selectedTool: Tool | null = null;
-  canvasImage: string | null = null;
+export class ImageEditorComponent implements OnInit, AfterViewInit, OnDestroy {
+  @ViewChild('editorContainer') editorContainer!: ElementRef;
   
-  // Mock tools data
-  tools = [
-    { id: 'crop', name: 'Crop', icon: 'crop', category: 'transform' },
-    { id: 'rotate', name: 'Rotate', icon: 'rotate_right', category: 'transform' },
-    { id: 'filter', name: 'Filters', icon: 'filter', category: 'adjustments' },
-    { id: 'brightness', name: 'Brightness', icon: 'wb_sunny', category: 'adjustments' },
-    { id: 'text', name: 'Text', icon: 'text_fields', category: 'add' },
-    { id: 'draw', name: 'Draw', icon: 'edit', category: 'add' }
-  ];
-
-  onToolSelected(tool: Tool) {
-    this.selectedTool = tool;
-  }
-
-  onImageUpload(event: any) {
-    const file = event.target.files[0];
-    if (file) {
-      const reader = new FileReader();
-      reader.onload = (e: any) => {
-        this.canvasImage = e.target.result;
-      };
-      reader.readAsDataURL(file);
+  private imageEditor!: ImageEditor;
+  private destroy$ = new Subject<void>();
+  
+  // Editor configuration
+  editorConfig = {
+    includeUI: {
+      loadImage: {
+        path: '/img/rabbit.png',
+        name: 'SampleImage'
+      },
+      theme: {
+        'menu.backgroundColor': '#f8f9fa',
+        'common.backgroundColor': '#ffffff'
+      },
+      menu: ['crop', 'flip', 'rotate', 'draw', 'shape', 'text', 'filter'],
+      initMenu: 'filter',
+      uiSize: {
+        width: '100%',
+        height: '700px'
+      },
+      menuBarPosition: 'bottom'
+    },
+    cssMaxWidth: 700,
+    cssMaxHeight: 500,
+    selectionStyle: {
+      cornerSize: 20,
+      rotatingPointOffset: 70
     }
+  };
+
+  constructor() { }
+
+  ngOnInit(): void {}
+
+  ngAfterViewInit(): void {
+    this.initializeEditor();
   }
 
-  onPropertiesChange(properties: any) {
-    console.log('Properties changed:', properties);
-    // Handle property changes for the selected tool
+  private initializeEditor(): void {
+    this.imageEditor = new ImageEditor(this.editorContainer.nativeElement, {
+      ...this.editorConfig
+    });
+  }
+
+  // Public methods to control the editor
+  public loadImage(file: File): void {
+    const reader = new FileReader();
+    reader.onload = (event) => {
+      if (event.target?.result) {
+        this.imageEditor.loadImageFromURL(event.target.result as string, 'Loaded Image');
+      }
+    };
+    reader.readAsDataURL(file);
+  }
+
+  public getImage(): string {
+    return this.imageEditor.toDataURL();
+  }
+
+  public undo(): void {
+    this.imageEditor.undo();
+  }
+
+  public redo(): void {
+    this.imageEditor.redo();
+  }
+
+  public clear(): void {
+    this.imageEditor.clearObjects();
+  }
+
+  ngOnDestroy(): void {
+    this.destroy$.next();
+    this.destroy$.complete();
+    if (this.imageEditor) {
+      this.imageEditor.destroy();
+    }
   }
 }

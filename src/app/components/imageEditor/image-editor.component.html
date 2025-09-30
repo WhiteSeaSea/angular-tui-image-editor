@@ -1,68 +1,26 @@
-<div class="editor-container">
-  <!-- Header -->
-  <header class="editor-header">
-    <h1 class="editor-title">Creaition Image Editor</h1>
-    <div class="header-actions">
-      <button mat-raised-button color="primary" class="creation-button">
-        <mat-icon>save</mat-icon>
-        Save Project
-      </button>
-      <button mat-stroked-button class="creation-button secondary">
-        <mat-icon>share</mat-icon>
-        Export
-      </button>
+<!-- image-editor.component.html -->
+<div class="image-editor-container">
+  <div class="editor-header">
+    <h2 class="editor-title">Image Editor</h2>
+    <!-- <app-toolbar 
+      [editor]="imageEditor"
+      (loadImage)="loadImage($event)"
+      (undo)="undo()"
+      (redo)="redo()"
+      (clear)="clear()"
+      (reset)="reset()">
+    </app-toolbar> -->
+  </div>
+  
+  <div class="editor-content" fxLayout="row" fxLayout.lt-md="column">
+    <div class="editor-main" fxFlex="75" fxFlex.lt-md="100">
+      <div #editorContainer class="tui-image-editor-container"></div>
     </div>
-  </header>
-
-  <!-- Main Content -->
-  <main class="editor-main">
-    <!-- Toolbar -->
-    <app-toolbar 
-      [tools]="tools"
-      [selectedTool]="selectedTool"
-      (toolSelected)="onToolSelected($event)"
-      class="editor-toolbar">
-    </app-toolbar>
-
-    <!-- Canvas Area -->
-    <section class="canvas-section">
-      <div class="canvas-container">
-        <!-- Upload prompt or canvas -->
-        <div *ngIf="!canvasImage" class="upload-prompt">
-          <div class="upload-content">
-            <mat-icon class="upload-icon">cloud_upload</mat-icon>
-            <h3>Upload an Image to Start Editing</h3>
-            <input 
-              type="file" 
-              #fileInput 
-              (change)="onImageUpload($event)"
-              accept="image/*" 
-              hidden>
-            <button 
-              mat-raised-button 
-              color="primary" 
-              class="creation-button large"
-              (click)="fileInput.click()">
-              <mat-icon>add_photo_alternate</mat-icon>
-              Choose Image
-            </button>
-          </div>
-        </div>
-
-        <!-- Canvas with image -->
-        <div *ngIf="canvasImage" class="image-canvas">
-          <img [src]="canvasImage" alt="Editing canvas" class="editing-image">
-          <!-- Canvas overlay for tools would go here -->
-        </div>
-      </div>
-    </section>
-
-    <!-- Properties Panel -->
-    <app-properties-panel 
-      *ngIf="selectedTool"
-      [selectedTool]="selectedTool"
-      (propertiesChange)="onPropertiesChange($event)"
-      class="properties-panel">
-    </app-properties-panel>
-  </main>
+    
+    <!-- <div class="properties-panel" fxFlex="25" fxFlex.lt-md="100">
+      <app-properties-panel 
+        [editor]="imageEditor">
+      </app-properties-panel>
+    </div> -->
+  </div>
 </div>
