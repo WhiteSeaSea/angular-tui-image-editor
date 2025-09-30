@@ -1,6 +1,9 @@
 /* You can add global styles to this file, and also import other style files */
 /* 导入Angular Material主题基础 */
 // @import "~@angular/material/theming";
+/* 导入自定义样式 */
+@import "./app/custom-styles";
+
 
 /* 定义自定义主题 */
 // $app-primary: mat-palette($mat-indigo);
@@ -16,5 +19,6 @@
 /* 全局样式 */
 body {
   margin: 0;
-  font-family: Roboto, "Helvetica Neue", sans-serif;
+  font-family: "strokeWeight(var)", "Helvetica Neue", sans-serif;
 }
+

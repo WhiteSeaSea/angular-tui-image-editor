@@ -1,0 +1,59 @@
+// 全局自定义样式
+$button-border-radius: 50px;
+$form-border-radius: 0px;
+
+// 自定义按钮样式 - 50px 圆角
+.mat-mdc-button {
+  border-radius: $button-border-radius !important;
+}
+
+.mat-mdc-raised-button {
+  border-radius: $button-border-radius !important;
+}
+
+.mat-mdc-outlined-button {
+  border-radius: $button-border-radius !important;
+}
+
+// 自定义表单元素样式 - 0px 圆角
+.mat-mdc-form-field {
+  .mat-mdc-text-field-wrapper {
+    border-radius: $form-border-radius !important;
+  }
+  
+  .mat-mdc-floating-label {
+    border-radius: $form-border-radius !important;
+  }
+}
+
+.mat-mdc-input-element {
+  border-radius: $form-border-radius !important;
+}
+
+.mat-mdc-select {
+  .mat-mdc-select-trigger {
+    border-radius: $form-border-radius !important;
+  }
+}
+
+.mat-mdc-slider {
+  // 滑块轨道保持默认，但可以根据需要调整
+}
+
+// TUI 图像编辑器自定义样式
+.tui-image-editor {
+  .tui-image-editor-header {
+    border-bottom: 1px solid #e0e0e0;
+  }
+  
+  .tui-image-editor-menu {
+    button {
+      border-radius: $button-border-radius !important;
+      margin: 0 2px;
+    }
+  }
+  
+  .tui-image-editor-control {
+    border-radius: $button-border-radius !important;
+  }
+}
