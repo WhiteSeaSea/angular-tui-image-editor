@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>图像编辑器 - 基于tui-image-editor</title>
+  <link rel="stylesheet" href="https://uicdn.toast.com/tui-image-editor/latest/tui-image-editor.css">
+  <script src="https://uicdn.toast.com/tui-image-editor/latest/tui-image-editor.js"></script>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+      min-height: 100vh;
+      padding: 20px;
+      color: #333;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      overflow: hidden;
+    }
+
+    header {
+      background: linear-gradient(90deg, #4b6cb7 0%, #182848 100%);
+      color: white;
+      padding: 20px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    h1 {
+      font-size: 24px;
+      font-weight: 600;
+    }
+
+    .logo {
+      font-weight: 700;
+      font-size: 28px;
+      display: flex;
+      align-items: center;
+    }
+
+    .logo span {
+      color: #ffcc00;
+      margin-left: 5px;
+    }
+
+    .main-content {
+      display: flex;
+      flex-direction: column;
+      padding: 20px;
+    }
+
+    .editor-container {
+      display: flex;
+      flex-direction: column;
+      height: 600px;
+      border: 1px solid #e0e0e0;
+      border-radius: 8px;
+      overflow: hidden;
+      margin-bottom: 20px;
+    }
+
+    #tui-image-editor {
+      flex: 1;
+    }
+
+    .toolbar {
+      background: #f8f9fa;
+      padding: 15px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      border-bottom: 1px solid #e0e0e0;
+    }
+
+    .toolbar button {
+      padding: 8px 16px;
+      border: none;
+      border-radius: 4px;
+      background: #4b6cb7;
+      color: white;
+      cursor: pointer;
+      font-size: 14px;
+      transition: all 0.3s;
+    }
+
+    .toolbar button:hover {
+      background: #3a5999;
+      transform: translateY(-2px);
+    }
+
+    .toolbar button.danger {
+      background: #e74c3c;
+    }
+
+    .toolbar button.danger:hover {
+      background: #c0392b;
+    }
+
+    .toolbar button.success {
+      background: #2ecc71;
+    }
+
+    .toolbar button.success:hover {
+      background: #27ae60;
+    }
+
+    .upload-section {
+      background: #f8f9fa;
+      padding: 20px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+    }
+
+    .upload-section h3 {
+      margin-bottom: 15px;
+      color: #4b6cb7;
+    }
+
+    .file-input-wrapper {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .file-input-wrapper input[type="file"] {
+      flex: 1;
+      padding: 8px;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 20px;
+      margin-top: 20px;
+    }
+
+    .feature-card {
+      background: white;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+      border-left: 4px solid #4b6cb7;
+    }
+
+    .feature-card h3 {
+      color: #4b6cb7;
+      margin-bottom: 10px;
+    }
+
+    .feature-card p {
+      color: #666;
+      line-height: 1.5;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      color: #666;
+      font-size: 14px;
+      border-top: 1px solid #e0e0e0;
+      margin-top: 20px;
+    }
+
+    @media (max-width: 768px) {
+      .toolbar {
+        flex-direction: column;
+      }
+
+      .toolbar button {
+        width: 100%;
+      }
+
+      .file-input-wrapper {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="logo">图像编辑<span>器</span></div>
+    <h1>基于 tui-image-editor 的强大在线图像编辑工具</h1>
+  </header>
+
+  <div class="main-content">
+    <div class="upload-section">
+      <h3>上传图像</h3>
+      <div class="file-input-wrapper">
+        <input type="file" id="file-input" accept="image/*">
+        <button id="load-image" class="success">加载图像</button>
+        <button id="download-image" class="success">下载图像</button>
+      </div>
+    </div>
+
+    <div class="editor-container">
+      <div class="toolbar">
+        <button id="crop-btn">裁剪</button>
+        <button id="flip-btn">翻转</button>
+        <button id="rotate-btn">旋转</button>
+        <button id="draw-btn">画笔</button>
+        <button id="shape-btn">形状</button>
+        <button id="text-btn">文本</button>
+        <button id="filter-btn">滤镜</button>
+        <button id="reset-btn" class="danger">重置</button>
+      </div>
+      <div id="tui-image-editor"></div>
+    </div>
+
+    <div class="features">
+      <div class="feature-card">
+        <h3>裁剪与调整</h3>
+        <p>精确裁剪图像，调整大小和方向，实现完美的构图。</p>
+      </div>
+      <div class="feature-card">
+        <h3>绘图与形状</h3>
+        <p>使用多种画笔工具和形状，为图像添加创意元素。</p>
+      </div>
+      <div class="feature-card">
+        <h3>文本与标注</h3>
+        <p>添加自定义文本，选择字体、颜色和大小，为图像添加说明。</p>
+      </div>
+      <div class="feature-card">
+        <h3>滤镜与效果</h3>
+        <p>应用各种滤镜和效果，增强图像视觉吸引力。</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    // 初始化图像编辑器
+    const imageEditor = new tui.ImageEditor('#tui-image-editor', {
+      includeUI: {
+        loadImage: {
+          path: '',
+          name: 'SampleImage'
+        },
+        theme: {
+          'menu.normalIcon.color': '#4b6cb7',
+          'menu.activeIcon.color': '#ffcc00',
+          'menu.disabledIcon.color': '#ddd',
+          'menu.hoverIcon.color': '#3a5999',
+          'submenu.normalIcon.color': '#4b6cb7',
+          'submenu.activeIcon.color': '#ffcc00'
+        },
+        menu: ['crop', 'flip', 'rotate', 'draw', 'shape', 'text', 'filter'],
+        initMenu: 'filter',
+        uiSize: {
+          width: '100%',
+          height: '100%'
+        },
+        menuBarPosition: 'bottom'
+      },
+      cssMaxWidth: 700,
+      cssMaxHeight: 500,
+      selectionStyle: {
+        cornerSize: 20,
+        rotatingPointOffset: 70
+      }
+    });
+
+    // 加载图像按钮事件
+    document.getElementById('load-image').addEventListener('click', function() {
+      const fileInput = document.getElementById('file-input');
+      if (fileInput.files.length > 0) {
+        const file = fileInput.files[0];
+        const reader = new FileReader();
+
+        reader.onload = function(e) {
+          imageEditor.loadImageFromURL(e.target.result, 'UploadedImage').then(() => {
+            console.log('图像加载成功');
+          });
+        };
+
+        reader.readAsDataURL(file);
+      } else {
+        alert('请先选择图像文件');
+      }
+    });
+
+    // 下载图像按钮事件
+    document.getElementById('download-image').addEventListener('click', function() {
+      const dataURL = imageEditor.toDataURL();
+      const link = document.createElement('a');
+      link.download = 'edited-image.png';
+      link.href = dataURL;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    });
+
+    // 工具栏按钮事件
+    document.getElementById('crop-btn').addEventListener('click', function() {
+      imageEditor.startDrawingMode('CROPPER');
+    });
+
+    document.getElementById('flip-btn').addEventListener('click', function() {
+      imageEditor.flipX();
+    });
+
+    document.getElementById('rotate-btn').addEventListener('click', function() {
+      imageEditor.rotate(90);
+    });
+
+    document.getElementById('draw-btn').addEventListener('click', function() {
+      imageEditor.startDrawingMode('FREE_DRAWING');
+    });
+
+    document.getElementById('shape-btn').addEventListener('click', function() {
+      imageEditor.startDrawingMode('SHAPE');
+    });
+
+    document.getElementById('text-btn').addEventListener('click', function() {
+      imageEditor.startDrawingMode('TEXT');
+    });
+
+    document.getElementById('filter-btn').addEventListener('click', function() {
+      imageEditor.startDrawingMode('FILTER');
+    });
+
+    document.getElementById('reset-btn').addEventListener('click', function() {
+      imageEditor.reset();
+      imageEditor.clearUndoStack();
+      imageEditor.clearRedoStack();
+    });
+
+    // 添加一些示例操作说明
+    setTimeout(() => {
+      console.log('图像编辑器已初始化，您可以使用工具栏按钮或内置菜单编辑图像。');
+    }, 1000);
+  });
+</script>
+</body>
+</html>
