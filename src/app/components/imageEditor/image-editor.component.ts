@@ -5,7 +5,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatToolbarModule } from '@angular/material/toolbar';
 import ImageEditor from 'tui-image-editor';
 import 'tui-image-editor/dist/tui-image-editor.css';
-import { AIImageService, AIModel } from '../../../api/ai-image.service';
+import { AIImageService, AIModel, AIModelOption } from '../../../api/ai-image.service';
 
 @Component({
   selector: 'app-image-editor',
@@ -21,12 +21,12 @@ export class ImageEditorComponent implements OnInit, OnDestroy {
   private aiImageUrl: string = 'https://picsum.photos/800/600'; // 临时示例图片
   prompt: string = '';
   model: AIModel | undefined;
+  modelList: string[] = [];
   isGenerating: boolean = false;
 
   constructor(
     private aiImageService: AIImageService,
   ) { 
-    this.initializeApiKey();
   }
 
   ngOnInit(): void {
@@ -56,11 +56,19 @@ export class ImageEditorComponent implements OnInit, OnDestroy {
         options
       );
     }, 0);
+
+    this.modelList = AIModelOption.map((op) => op.model) 
+    this.initializeApiKey();
+
   }
 
 
   initializeApiKey() {
-    // init api key from backend and save in session store   
+    // init api key from backend and save in session store 
+    const defuatModel = AIModelOption.find((op) => op.suggest);
+    if (defuatModel) {
+      this.aiImageService.setApiByModel(defuatModel.model);
+    }
   }
 
 

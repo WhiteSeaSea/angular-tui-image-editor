@@ -4,19 +4,27 @@
   <input 
     type="text" 
     class="form-control" 
-    [(ngModel)]="prompt" 
-    placeholder="输入图片描述，例如：'一只坐在月亮上的兔子'"
+    [(value)]="prompt" 
+    placeholder="Please input'"
     name="prompt"
   >
   <button mat-raised-button color="accent" (click)="fetchImageFromAI()">
     <mat-icon></mat-icon>
     <span *ngIf="!isGenerating">Get AI Image</span>
-    <span *ngIf="isGenerating">生成中...</span>
+    <span *ngIf="isGenerating">Generating...</span>
   </button>
-  <button mat-raised-button color="warn" (click)="resetEditor()">
+  <!-- <mat-form-field appearance="fill">
+    <mat-label>Select Model</mat-label>
+    <mat-select [(value)]="model" placeholder="Select Model">
+      <mat-option *ngFor="let mod of modelList" [value]="mod">
+        {{ model }}
+      </mat-option>
+    </mat-select>
+  </mat-form-field> -->
+  <!-- <button mat-raised-button color="warn" (click)="resetEditor()">
     <mat-icon></mat-icon>
     <span>Reset</span>
-  </button>
+  </button> -->
   <!-- <button mat-raised-button color="primary" (click)="saveImage()">
     <mat-icon></mat-icon>
     <span>Save</span>
